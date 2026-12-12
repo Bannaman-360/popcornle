@@ -331,7 +331,7 @@ header a.arch-lnk{padding:8px 14px;font-size:14px;white-space:nowrap}
 .hints{gap:5px}
 .hint{padding:6px 8px;min-height:50px}
 .ac input{font-size:17px;min-height:54px;scroll-margin:12px}
-.ac ul{max-height:min(300px,45vh);overscroll-behavior:contain}
+.ac ul{max-height:min(260px,40vh);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .ac ul.up{top:auto;bottom:100%;margin:0 0 6px;box-shadow:0 -12px 30px rgb(0 0 0/.15)}
 .ac li{padding:12px;min-height:46px}
 .end{padding:16px 14px}
@@ -390,10 +390,24 @@ footer div{padding:16px}
 #sharebox{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:inherit;font:15px/1.4 ui-monospace,Menlo,monospace;resize:none}
 .bubble .sl{display:block;font-size:.8em;opacity:.85;word-break:break-all;margin-top:2px}
 </style>
-<style>@media(max-width:400px){#land .logo{font-size:18px}#land nav>span{gap:12px!important}#land nav .lk{font-size:13.5px}header .logo{font-size:19px}}</style>
+<style>@media(max-width:400px){#land .logo{font-size:18px}#land nav>span{gap:12px!important}#land nav .lk{font-size:13.5px}header .logo{font-size:19px}}
+/* theme banner */
+.t-anim{--tb:#8fd3ff}.t-comedy{--tb:#ffcc33}.t-old{--tb:#f6b487}
+.tban{display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px 16px;margin:2px 0 16px;color:#1b1416;background:var(--tb);box-shadow:inset 0 -4px 0 rgb(0 0 0/.12)}
+.tban .ti{font-size:36px;line-height:1;flex:none}
+.tban b{display:block;font-family:'Archivo Black',Manrope,sans-serif;font-weight:400;font-size:clamp(20px,5.4vw,26px);line-height:1.1;letter-spacing:.005em}
+.tban .tl{display:block;font-weight:700;font-size:15.5px;line-height:1.35;margin-top:2px}
+.tban small{display:block;font-size:13px;font-weight:700;color:#4a3d36;margin-top:3px}
+@media(min-width:960px){.tban{padding:16px 22px;margin-bottom:22px}.tban .ti{font-size:42px}}
+#land .lban{background:var(--tb);color:#1b1416;text-align:center;padding:11px 16px;font-weight:700;font-size:15.5px;line-height:1.35;box-shadow:inset 0 -3px 0 rgb(0 0 0/.12)}
+#land .lban b{font-family:'Archivo Black',Manrope,sans-serif;font-weight:400;font-size:17px;margin-right:6px}
+#land .lban .pv{display:inline-block;font:800 11.5px Manrope,sans-serif;background:#1b1416;color:#fff6e8;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+#land .d .ti{display:block;font-style:normal;font-size:15px;line-height:1.25}
+</style>
 </head>
 <body class="onland">
 <div id="land">
+<div class="lban" id="lban" hidden></div>
 
 <div class="band"><div class="wrap">
  <nav>
@@ -480,7 +494,7 @@ footer div{padding:16px}
  </div>
 </div></section>
 
-<footer><div class="wrap"><span>Popcornle · a new movie every day</span><span>Draft page. Emoji clues written for fun.</span></div></footer>
+<footer><div class="wrap"><span>Popcornle · a new movie every day · Updated Dec 12</span><span>Draft page. Emoji clues written for fun.</span></div></footer>
 
 </div>
 <header><div class="bar">
@@ -489,7 +503,7 @@ footer div{padding:16px}
 </div></header>
 <main class="play"><div class="game" id="game" style="max-width:640px;margin:0 auto"></div></main>
 <section class="tdtest" aria-label="Test only"><p><b>Test only:</b> themed days (Monday, Wednesday, Thursday) start Monday, December 14. Tap a theme to play a movie from it now.</p><div id="tdchips"></div><p class="tdn" id="tdn"></p></section>
-<footer><div>Combined test copy: results here are kept apart from the real game. Rough draft. Emoji clues written for fun. Made with Popcornle.</div></footer>
+<footer><div>Combined test copy: results here are kept apart from the real game. Rough draft. Emoji clues written for fun. Made with Popcornle. Updated Dec 12.</div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 // ---- Popcornle's web address: the link at the end of every shared result ----
@@ -1028,9 +1042,9 @@ function dailyFilm(day){
    so new movies tag themselves. To tag one by hand, add it to THEME_TAGS. */
 // Only Monday, Wednesday and Thursday have themes (Luca, Dec 12). Other days pick from the whole list, with no label.
 const THEMES={
-  anim:  {day:1, icon:'🎨', name:'Animation Monday',   about:'Animated movies'},
-  comedy:{day:3, icon:'😂', name:'Comedy Wednesday',   about:'Comedies'},
-  old:   {day:4, icon:'📼', name:'Throwback Thursday', about:'Movies from before 1990'}
+  anim:  {day:1, icon:'🎨', name:'Animation Monday',   about:'Animated movies', line:'Today’s movie is animated.'},
+  comedy:{day:3, icon:'😂', name:'Comedy Wednesday',   about:'Comedies', line:'Today’s movie is a comedy.'},
+  old:   {day:4, icon:'📼', name:'Throwback Thursday', about:'Movies from before 1990', line:'Today’s movie came out before 1990.'}
 };
 const THEME_RULES={
   anim:  f=>f.gs.includes('Animation'),
@@ -1039,6 +1053,7 @@ const THEME_RULES={
 };
 const THEME_ORDER=['anim','old','comedy']; // a film with none of these has no theme and only plays on ordinary days
 const THEME_TAGS={ /* 'Exact movie title':'themeId', e.g. 'Coco':'anim' */ };
+const THEME_LOCK=497; // movies in the list when themed days went live (Dec 12); only append after these
 const THEMES_FROM=new Date(2026,11,14); // first themed day (a Monday); days before keep the old pick
 function themeOf(f){
   if(THEME_TAGS[f.t]&&THEMES[THEME_TAGS[f.t]])return THEME_TAGS[f.t];
@@ -1050,14 +1065,18 @@ const themeIdFor=d=>Object.keys(THEMES).find(id=>THEMES[id].day===d.getDay());
 const plainDaily=day=>typeof dailyFilm==='function'?dailyFilm(day):FILMS[pickIndex(FILMS.length,day)];
 function themedDaily(d,day){
   if(d<THEMES_FROM)return {film:plainDaily(day),theme:null};
-  const id=themeIdFor(d), pool=FILMS.filter(f=>themeOf(f)===id);
-  if(!pool.length)return {film:plainDaily(day),theme:null}; // ordinary day (no theme) or empty pool
-  return {film:pool[pickIndex(pool.length,Math.floor(day/7))],theme:id};
+  const id=themeIdFor(d);if(!id)return {film:plainDaily(day),theme:null}; // ordinary day
+  // Locked like the daily order: the first THEME_LOCK movies keep their themed order; movies added later play after them.
+  const pool=FILMS.slice(0,THEME_LOCK).filter(f=>themeOf(f)===id), extra=FILMS.slice(THEME_LOCK).filter(f=>themeOf(f)===id), k=Math.floor(day/7);
+  if(!pool.length&&!extra.length)return {film:plainDaily(day),theme:null};
+  if(k<pool.length)return {film:pool[pickIndex(pool.length,k)],theme:id};
+  const e=k-pool.length;if(e<extra.length)return {film:extra[e],theme:id};
+  const all=pool.concat(extra);return {film:all[pickIndex(all.length,e-extra.length)],theme:id};
 }
 function themeBadge(id){
   if(!id)return '';
   const t=THEMES[id], nd=new Date(D);nd.setDate(nd.getDate()+1);const nx=THEMES[themeIdFor(nd)];
-  return `<p class="theme"><span class="tpill">${t.icon} ${esc(t.name)}</span><span class="tsub">${esc(t.about)}. Tomorrow: ${nx?esc(nx.name):'any movie'}</span></p>`;
+  return `<div class="tban t-${id}" role="note"><span class="ti" aria-hidden="true">${t.icon}</span><div><b>${esc(t.name)}</b><span class="tl">${esc(t.line)}</span><small>Tomorrow: ${nx?esc(nx.name):'any movie'}</small></div></div>`;
 }
 const TODAY_THEMED=themedDaily(D,DAY);
 let THEME=TODAY_THEMED.theme;
@@ -1180,8 +1199,8 @@ function render(fresh){
   const H=[['Year',ANS.y,3],['Genre',ANS.g,4],['Director',ANS.d,5]];
   const hints=H.map(([l,v,at])=>{const on=done||w>=at;return `<div class="hint${on?' on':''}"><small>${l}</small><b>${on?esc(v):'after guess '+at}</b></div>`;}).join('');
   const s=stats();
-  $('game').innerHTML=`<div class="gcols"><div class="gl">
-    ${daily?themeBadge(THEME):(window.TDT?themeBadge(TDT).replace(/Tomorrow: [^<]*/,'Test round, not counted'):'')}
+  $('game').innerHTML=`
+    ${daily?themeBadge(THEME):(window.TDT?themeBadge(TDT).replace(/Tomorrow: [^<]*/,'Test round, not counted'):'')}<div class="gcols"><div class="gl">
     <h3>${daily?'Today’s movie':AD?'Past puzzle #'+(dayDiff(START,AD)+1):'Practice movie '+round}</h3>
     <div class="meta"><span>${daily?'Puzzle #'+NUM:AD?'Not counted in your streak':'Not counted in your stats'}</span><span>${(AD||D).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</span><span>${guesses.length} of ${MAX} guesses</span></div>
     ${done||guesses.length?'':`<p class="how">Name the movie from its emoji. Each wrong guess shows more emoji, then the year, genre and director.</p>`}
@@ -1201,17 +1220,24 @@ function render(fresh){
 }
 
 // phone: open the list above or below the guess box, whichever has more room above the keyboard
-function placeList(inp,ul){const r=inp.getBoundingClientRect(),vh=(window.visualViewport&&visualViewport.height)||innerHeight;
-  const below=vh-r.bottom,above=r.top,up=above>below&&below<260;ul.classList.toggle('up',up);
-  ul.style.maxHeight=Math.max(140,Math.min(300,(up?above:below)-16))+'px';}
-if(window.visualViewport)visualViewport.addEventListener('resize',()=>{const i=document.getElementById('gin'),u=document.getElementById('opts');if(i&&u&&!u.hidden)placeList(i,u);});
+function placeList(inp,ul){
+  // room above and below the box inside what the phone shows (the keyboard is not part of the visual viewport)
+  const vv=window.visualViewport,top=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight,r=inp.getBoundingClientRect();
+  const above=r.top-top,below=top+vh-r.bottom,up=above>below&&below<220;
+  ul.classList.toggle('up',up);
+  // best match next to the box: first in a list that opens down, last in a list that opens up
+  if((ul.dataset.rev==='1')!==up){[...ul.children].reverse().forEach(li=>ul.appendChild(li));ul.dataset.rev=up?'1':'0';}
+  ul.style.maxHeight=Math.max(96,Math.min(260,(up?above:below)-12))+'px';
+  ul.scrollTop=up?ul.scrollHeight:0;}
+if(window.visualViewport){const re=()=>{const i=document.getElementById('gin'),u=document.getElementById('opts');if(i&&u&&!u.hidden)placeList(i,u);};
+  visualViewport.addEventListener('resize',re);visualViewport.addEventListener('scroll',re);}
 function wire(){
   const inp=$('gin'),ul=$('opts');let opts=[],sel=0;
   const close=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');};
   const show=()=>{const q=norm(inp.value);if(!q){close();return;}
     const idx=search(inp.value,12).filter(i=>!guesses.includes(ALL[i])).slice(0,8);opts=idx.map(i=>ALL[i]);sel=0;
-    if(!opts.length){ul.innerHTML='<li class="none" style="cursor:default;color:var(--soft)">No movie by that name. Try another spelling.</li>';ul.hidden=false;placeList(inp,ul);return;}
-    ul.innerHTML=idx.map((i,k)=>`<li role="option" aria-selected="${k===sel}" data-k="${k}">${esc(ALL[i])}${YRS[i]?` <small class="yr">${esc(yrText(YRS[i]))}</small>`:''}</li>`).join('');ul.hidden=false;placeList(inp,ul);inp.setAttribute('aria-expanded','true');};
+    if(!opts.length){ul.dataset.rev='0';ul.innerHTML='<li class="none" style="cursor:default;color:var(--soft)">No movie by that name. Try another spelling.</li>';ul.hidden=false;placeList(inp,ul);return;}
+    ul.dataset.rev='0';ul.innerHTML=idx.map((i,k)=>`<li role="option" aria-selected="${k===sel}" data-k="${k}">${esc(ALL[i])}${YRS[i]?` <small class="yr">${esc(yrText(YRS[i]))}</small>`:''}</li>`).join('');ul.hidden=false;placeList(inp,ul);inp.setAttribute('aria-expanded','true');};
   const go=t=>{if(!t||guesses.includes(t))return;guesses.push(t);save();if(over())record(won());render(true);if(!over())$('gin').focus();
     if(!won()&&!over())toast(hcToast(t));};
   inp.addEventListener('input',show);
@@ -1219,8 +1245,8 @@ function wire(){
     if(e.key==='Enter'){e.preventDefault();if(opts[sel]&&!ul.hidden)go(opts[sel]);return;}
     if(ul.hidden)return;
     const n=opts.length;if(!n)return;
-    if(e.key==='ArrowDown'){sel=(sel+1)%n;e.preventDefault();}else if(e.key==='ArrowUp'){sel=(sel-1+n)%n;e.preventDefault();}else if(e.key==='Escape'){close();return;}else return;
-    [...ul.children].forEach((li,k)=>li.setAttribute('aria-selected',k===sel));});
+    const dir=ul.classList.contains('up')?-1:1;if(e.key==='ArrowDown'){sel=(sel+dir+n)%n;e.preventDefault();}else if(e.key==='ArrowUp'){sel=(sel-dir+n)%n;e.preventDefault();}else if(e.key==='Escape'){close();return;}else return;
+    [...ul.children].forEach(li=>{const on=+li.dataset.k===sel;li.setAttribute('aria-selected',on);if(on&&li.scrollIntoView)li.scrollIntoView({block:'nearest'});});});
   ul.addEventListener('mousedown',e=>{const li=e.target.closest('li[data-k]');if(li){e.preventDefault();go(opts[+li.dataset.k]);}});
   inp.addEventListener('blur',()=>setTimeout(close,150));
 }
@@ -1269,10 +1295,16 @@ const b=document.createElement('b');b.textContent='#'+NUM;
 when.append('Movie ',b,' · '+wd);
 document.getElementById('lshn').textContent=NUM;
 
+/* theme banner on themed days */
+window.setLandBanner=(id,preview)=>{const el=document.getElementById('lban');if(!el)return;const t=id&&THEMES[id];
+ if(!t){el.hidden=true;el.className='lban';return;}
+ el.className='lban t-'+id;el.hidden=false;el.innerHTML='<b>'+t.icon+' '+esc(t.name)+'</b>'+esc(t.line)+(preview?'<span class="pv">Preview</span>':'');};
+setLandBanner(THEME,false);
 /* week strip: last 5 days, today, tomorrow */
 const days=[];
 for(let i=-5;i<=1;i++){const d=new Date(T);d.setDate(T.getDate()+i);const n=NUM+i;
- days.push(`<div class="d ${i<0?'past':i===0?'today':'next'}">${d.toLocaleDateString('en-US',{weekday:'short'})}<b>${n>0?'#'+n:'·'}</b>${i===0?'Today':i===1?'Tomorrow':''}</div>`);}
+ const th=d>=THEMES_FROM&&THEMES[themeIdFor(d)];
+ days.push(`<div class="d ${i<0?'past':i===0?'today':'next'}"${th?` title="${th.name}"`:''}>${th?`<i class="ti" aria-label="${th.name}">${th.icon}</i>`:''}${d.toLocaleDateString('en-US',{weekday:'short'})}<b>${n>0?'#'+n:'·'}</b>${i===0?'Today':i===1?'Tomorrow':''}</div>`);}
 document.getElementById('ldays').innerHTML=days.join('');
 
 /* countdown to local midnight */
@@ -1308,7 +1340,7 @@ document.getElementById('tdchips').innerHTML=ids.map(id=>'<button class="chip" d
 document.getElementById('tdn').textContent='Movies per theme: '+ids.map(id=>THEMES[id].name.split(' ')[0]+' '+counts[id]).join(', ')+'. These rounds don\'t count.';
 document.getElementById('tdchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;
  if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
- const pool=FILMS.filter(f=>themeOf(f)===id&&f!==ANS);AD=null;ANS=pool[Math.floor(Math.random()*pool.length)];daily=false;round++;guesses=[];window.TDT=id;
+ const pool=FILMS.filter(f=>themeOf(f)===id&&f!==ANS);AD=null;ANS=pool[Math.floor(Math.random()*pool.length)];daily=false;round++;guesses=[];window.TDT=id;if(window.setLandBanner)setLandBanner(id,true);
  document.body.classList.remove('onland');render(false);window.scrollTo(0,0);};
 })();
 </script>
