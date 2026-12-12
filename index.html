@@ -404,8 +404,8 @@ footer div{padding:16px}
 #land .lban .pv{display:inline-block;font:800 11.5px Manrope,sans-serif;background:#1b1416;color:#fff6e8;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 #land .d .ti{display:block;font-style:normal;font-size:15px;line-height:1.25}
 </style>
-<style>.logo,header .logo,#land .logo{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:27px;line-height:1}.logo svg.tk,#land .logo svg.tk{width:40px;height:30px;flex:none}@media(max-width:400px){.logo,header .logo,#land .logo{font-size:24px}.logo svg.tk,#land .logo svg.tk{width:34px;height:26px}}</style></head>
-<body class="onland">
+<style>.logo,header .logo,#land .logo{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:27px;line-height:1}.logo svg.tk,#land .logo svg.tk{width:40px;height:30px;flex:none}@media(max-width:400px){.logo,header .logo,#land .logo{font-size:24px}.logo svg.tk,#land .logo svg.tk{width:34px;height:26px}}</style><style>.hdr-r{display:flex;align-items:center;gap:8px}.arch-lnk.hlp{width:44px;height:44px;padding:0;justify-content:center;font-size:19px;font-weight:800}.end .nxt{margin:0 0 12px;font-size:15px;opacity:.85}.end .nxt b{font-variant-numeric:tabular-nums;font-size:17px;opacity:1}.end .elinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:14px}.end .elinks a{color:inherit;font-weight:700;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}</style></head>
+<body>
 <div id="land">
 <div class="lban" id="lban" hidden></div>
 
@@ -420,7 +420,7 @@ footer div{padding:16px}
    <h1>Guess the movie from emoji.</h1>
    <p class="rule">One movie a day. <b>6 guesses.</b> Every miss shows more emoji, then the year, genre and director.</p>
    <div class="play">
-    <a class="btn play-link" id="lplay" href="#play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Play today's movie</a>
+    <a class="btn play-link" id="lplay" href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Play today's movie</a>
     <p class="when" id="lwhen">Movie <b>#12</b> · Saturday, December 12</p>
     <a class="howlk" href="#how">New here? See how it works in 20 seconds</a>
    </div>
@@ -490,7 +490,7 @@ footer div{padding:16px}
   <details><summary>Where are my stats kept?</summary><p>In your browser, on the device you play on. There's no account to make.</p></details>
  </div>
  <div class="again">
-  <a class="btn" href="#play"><svg viewBox="0 0 20 20" aria-hidden="true" width="20" height="20"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Play today's movie</a>
+  <a class="btn" href="#"><svg viewBox="0 0 20 20" aria-hidden="true" width="20" height="20"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Play today's movie</a>
  </div>
 </div></section>
 
@@ -499,7 +499,7 @@ footer div{padding:16px}
 </div>
 <header><div class="bar">
 <a class="logo" href="#"><svg class="tk" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 1h32a3 3 0 0 1 3 3v7.2a3.8 3.8 0 0 0 0 7.6V26a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-7.2a3.8 3.8 0 0 0 0-7.6V4a3 3 0 0 1 3-3z" fill="#ffcc33"/><path d="M29 4.5v21" stroke="#a3142b" stroke-width="1.6" stroke-dasharray="2 2.4"/><text x="15.5" y="23.5" text-anchor="middle" font-family="'Big Shoulders Display','Arial Narrow',sans-serif" font-weight="900" font-size="22" fill="#a3142b">P</text></svg>Popcornle</a>
-<a class="arch-lnk" href="#archive">Past puzzles</a>
+<span class="hdr-r"><a class="arch-lnk hlp" href="#how" aria-label="How to play" title="How to play">?</a><a class="arch-lnk" href="#archive">Past puzzles</a></span>
 </div></header>
 <main class="play"><div class="game" id="game" style="max-width:640px;margin:0 auto"></div></main>
 <section class="tdtest" aria-label="Test only"><p><b>Test only:</b> themed days (Monday, Wednesday, Thursday) start Monday, December 14. Tap a theme to play a movie from it now.</p><div id="tdchips"></div><p class="tdn" id="tdn"></p></section>
@@ -1208,7 +1208,7 @@ function render(fresh){
     <div class="hints">${hints}</div></div><div class="gr">
     ${done?`<div class="end"><h4>${won()?'You got it!':'Out of guesses'}</h4><p>It was <b>${esc(ANS.t)}</b> (${ANS.y}).${daily?' A new daily movie comes tomorrow.':''}</p>
       ${daily?`<div class="stats"><div><b>${s.played}</b>played</div><div><b>${s.played?Math.round(100*s.won/s.played):0}%</b>won</div><div><b>${s.streak}</b>streak</div><div><b>${s.best}</b>best</div></div>`:''}
-      <div class="acts">${daily||AD?(canShareSheet()?'<button class="btn" id="share">Share</button><button class="btn g" id="copyr" style="color:inherit;border-color:currentColor">Copy</button>':'<button class="btn" id="share">Copy result</button>'):''}<button class="btn g" id="past" style="color:inherit;border-color:currentColor">${AD?'More past puzzles':'Past puzzles'}</button><button class="btn g" id="more" style="color:inherit;border-color:currentColor">Play another movie</button></div></div>`
+      ${daily?'<p class="nxt">Next movie in <b class="ecd">'+untilMidnight()+'</b></p>':''}<div class="acts">${daily||AD?(canShareSheet()?'<button class="btn" id="share">Share</button><button class="btn g" id="copyr" style="color:inherit;border-color:currentColor">Copy</button>':'<button class="btn" id="share">Copy result</button>'):''}<button class="btn g" id="past" style="color:inherit;border-color:currentColor">${AD?'More past puzzles':'Past puzzles'}</button><button class="btn g" id="more" style="color:inherit;border-color:currentColor">Play another movie</button></div><p class="elinks"><a href="#how">How to play</a><a href="#about">About Popcornle and the themed days</a></p></div>`
     :`<div class="ac"><input type="text" class="gin" id="gin" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="opts" aria-label="Guess a movie" placeholder="Guess a movie"><ul role="listbox" id="opts" hidden></ul></div>`}
     <div class="pips" style="margin-top:14px">${[...Array(MAX)].map((_,i)=>`<i class="${i<guesses.length?(norm(guesses[i])===norm(ANS.t)?'w':'u'):''}"></i>`).join('')}</div>
     ${missRows()}
@@ -1273,7 +1273,9 @@ function renderArchive(){
   $('archBack').onclick=()=>{location.hash='play';};
 }
 function playDay(d){window.TDT=null;AD=d;daily=false;ANS=filmForDay(dayDiff(START,d));guesses=store.get('fandle-emoji-test:'+dkey(d))||[];render(false);}
-function route(){const h0=location.hash.slice(1);if(h0===''||h0==='how'){document.body.classList.add('onland');if(h0==='how')document.getElementById('how')?.scrollIntoView();else window.scrollTo(0,0);return;}document.body.classList.remove('onland');
+function untilMidnight(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((m-n)/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');}
+setInterval(()=>{document.querySelectorAll('.ecd').forEach(e=>e.textContent=untilMidnight());},1000);
+function route(){const h0=location.hash.slice(1);if(h0==='about'||h0==='how'){document.body.classList.add('onland');if(h0==='how')document.getElementById('how')?.scrollIntoView();else window.scrollTo(0,0);return;}document.body.classList.remove('onland');
   const h=h0,m=/^day-(\d{4})-(\d\d)-(\d\d)$/.exec(h);
   if(h==='archive')renderArchive();
   else if(m&&dayDiff(START,new Date(+m[1],m[2]-1,+m[3]))>=0&&dayDiff(new Date(+m[1],m[2]-1,+m[3]),D)>0)playDay(new Date(+m[1],m[2]-1,+m[3]));
