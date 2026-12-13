@@ -1,4 +1,4 @@
-# Popcornle
+# Kernle
 
 A daily movie guessing game where you guess the film from its emoji clue in six tries.
 
